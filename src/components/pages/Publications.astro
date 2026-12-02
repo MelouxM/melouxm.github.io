@@ -1,0 +1,40 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import PublicationCard from "../publications/PublicationCard.astro";
+import { profile, publications, talks } from "../../data";
+import { formatDay, t, tr, type Lang } from "../../i18n";
+
+const { lang } = Astro.props as { lang: Lang };
+const years = [...new Set(publications.map((p) => p.year))];
+---
+<BaseLayout lang={lang} title={`${t(lang, "pubs.title")} · ${profile.name}`} sideBarActiveItemID="publications">
+  <div class="max-w-4xl mx-auto">
+    <h1 class="mt-2 text-3xl font-bold mb-6">{t(lang, "pubs.title")}</h1>
+
+    {years.map((y) => (
+      <section class="mb-8">
+        <h2 class="text-2xl font-bold mb-3 opacity-80">{y}</h2>
+        <div class="grid gap-4">
+          {publications.filter((p) => p.year === y).map((p) => <PublicationCard pub={p} lang={lang} />)}
+        </div>
+      </section>
+    ))}
+
+    <div class="divider"></div>
+
+    <h2 id="talks" class="text-3xl font-bold mb-4">{t(lang, "pubs.talks")}</h2>
+    <ul class="space-y-4">
+      {talks.map((tk) => (
+        <li class="flex gap-3">
+          <span class:list={["badge mt-1 w-16 shrink-0", tk.kind === "talk" ? "badge-primary" : "badge-secondary"]}>{t(lang, tk.kind === "talk" ? "pubs.talk" : "pubs.poster")}</span>
+          <div>
+            <div class="font-semibold">{tk.url ? <a class="link-hover" href={tk.url} target="_blank" rel="noopener">{tk.title}</a> : tk.title}</div>
+            <div class="text-sm opacity-80">
+              {tr(tk.event, lang)}{tk.location && <> · {tr(tk.location, lang)}</>} · {formatDay(tk.date, lang)}{tk.with && <> · {t(lang, "pubs.with")} {tk.with}</>}
+            </div>
+          </div>
+        </li>
+      ))}
+    </ul>
+  </div>
+</BaseLayout>

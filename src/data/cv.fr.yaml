@@ -1,0 +1,167 @@
+# =====================================================================
+#  CV EN FRANÇAIS (page /fr/cv). Reprend FR_CV/main.tex.
+#  Même structure que cv.en.yaml (voir les explications en haut de ce fichier).
+#  Les publications, exposés et posters viennent de publications.yaml et talks.yaml.
+# =====================================================================
+
+experience:
+  - dates: Oct 2026 – Sept 2027
+    title: Attaché Temporaire d'Enseignement et de Recherche (ATER)
+    org: Département d'informatique, Institut Universitaire de Technologie 2 de Grenoble (IUT2)
+    org_url: https://iut2.univ-grenoble-alpes.fr/
+    location: Grenoble, France
+
+  - dates: Févr. 2026 – Avril 2026
+    title: Doctorant visiteur
+    org: École Polytechnique Fédérale de Lausanne (EPFL)
+    org_url: https://www.epfl.ch/fr/
+    location: Lausanne, Suisse
+    items:
+      - Échange au sein de l'équipe <a href="https://dlab.epfl.ch/" target="_blank">DLab</a>, encadré par Robert West.
+
+  - dates: Oct 2023 – Sept 2026
+    title: Doctorant
+    org: Laboratoire d'Informatique de Grenoble (LIG) / CNRS
+    org_url: https://www.liglab.fr/fr
+    location: Saint-Martin-d'Hères, France
+    items:
+      - "<em>Sujet :</em> Apprentissage machine causal pour l'étude des gros modèles de langage."
+      - Thèse effectuée au sein de l'équipe <a href="https://lig-getalp.imag.fr/fr/" target="_blank">GETALP</a>, encadrée par François Portet et Maxime Peyrard.
+
+  - dates: Mars 2023 – Août 2023
+    title: Stagiaire en laboratoire
+    org: Laboratoire Lorrain de Recherche en Informatique et ses Applications (LORIA)
+    org_url: https://www.loria.fr/
+    location: Vandœuvre-lès-Nancy, France
+    items:
+      - "<em>Sujet :</em> Apprentissage continu efficace pour les gros modèles de langage pré-entraînés."
+      - Stage réalisé au sein de l'équipe <a href="https://synalp.loria.fr/" target="_blank">SyNaLP</a>, sous la supervision de Christophe Cerisara.
+
+  - dates: Févr. 2020 – Août 2021
+    title: Associé
+    org: Samsung Research Poland & Université Adam Mickiewicz
+    org_url: https://research.samsung.com/srpol
+    location: Poznań, Pologne
+    items:
+      - Associé au sein du projet « Recherche en Traitement Automatique des Langues ».
+      - Implémentation de tâches de TAL et d'apprentissage machine au sein de produits Samsung.
+      - Participation à un séminaire hebdomadaire sur le traitement automatique des langues.
+
+  - dates: Juin 2016 – Août 2016
+    title: Stagiaire (8 semaines) / assistant (1 semaine)
+    org: id3 Technologies
+    org_url: https://id3.eu/
+    location: Le Fontanil-Cornillon, France
+    items:
+      - Génération et filtrage automatique d'une base de données d'un million d'images de célébrités pour un logiciel de reconnaissance faciale, avec un taux d'erreur inférieur à 0,1 %.
+      - Stage prolongé en CDD pendant une semaine supplémentaire.
+
+teaching:
+  - dates: Oct 2026 – Août 2027
+    title: Attaché Temporaire d'Enseignement et de Recherche (ATER)
+    org: Institut Universitaire de Technologie 2 de Grenoble (IUT2)
+    org_url: https://iut2.univ-grenoble-alpes.fr/
+    location: Grenoble, France
+    intro: "Enseignements assurés au sein du département informatique :"
+    items:
+      - Semaine bloquée de C (R3.15), TP
+      - Qualité de développement (C++, R3.04 + R3.02), TP
+      - Architecture des réseaux (R3.06), TP
+      - Introduction aux systèmes d'exploitation et à leur fonctionnement (Linux, R1.04), TP
+
+  - dates: Sept 2023 – Sept 2026
+    title: Chargé d'enseignement vacataire (178,8 heures eTD)
+    org: Université Grenoble Alpes
+    org_url: https://univ-grenoble-alpes.fr/
+    location: Saint-Martin-d'Hères, France
+    items:
+      - "Sept 2026 (38h eTD) : Cours correspondant au poste d'ATER (voir plus haut)."
+      - "Avr. 2026 – Juin 2026 (TP, 26h eTD) : Introduction aux services réseaux (R2.04) / Communication et fonctionnement bas niveau (R2.05), BUT Informatique, 1ère année."
+      - "Oct 2025 – Déc. 2025 (CM et TP, 36h eTD) : Génération automatique de textes, M2 Industries de la Langue (IDL)."
+      - "Oct 2024 – Déc. 2024 (CM et TP, 11h eTD) : Génération automatique de textes, M2 Industries de la Langue (IDL)."
+      - "Sept 2024 – Oct 2024 (TP, 5,3h eTD) : Modèles avancés d'apprentissage automatique, M2 Industries de la Langue (IDL)."
+      - "Sept 2024 – Déc. 2024 (cours-TD, 38h eTD) : Méthodes informatiques et techniques de programmation (INF101), L1."
+      - "Janv. 2024 – Mars 2024 (TD, 18h eTD) : Introduction à la logique (INF432), L2 Mathématiques et Informatique (MIN)."
+      - "Sept 2023 – Déc. 2023 (cours-TD et TP, 43,5h eTD) : Méthodes informatiques et techniques de programmation (INF101), L1 Informatique, Mathématiques et Applications (IMA)."
+
+  - dates: Sept 2021 – Juin 2023
+    title: Tuteur (54 heures)
+    org: Université de Lorraine
+    org_url: https://www.univ-lorraine.fr/
+    location: Nancy, France
+    items:
+      - Tuteur de Python, Logique, Science des Données auprès d'étudiants de M1 Sciences du Langage.
+
+education:
+  - dates: Sept 2021 – Sept 2023
+    title: Master en Traitement Automatique des Langues
+    org: Université de Lorraine
+    org_url: https://www.univ-lorraine.fr/
+    location: Nancy, France
+    items:
+      - Major de promotion, mention très bien. Titulaire de la bourse d'excellence ORION.
+      - "<em>Projet logiciel :</em> Application web d'aide à la prononciation des voyelles orales françaises pour étrangers."
+      - "<em>Projet supervisé :</em> Analyse automatique de l'évolution des positions idéologiques d'un juriste et philosophe américain. En coopération avec le laboratoire BETA (Nancy)."
+
+  - dates: Sept 2017 – Sept 2020
+    title: Licence LLCER Polonais
+    org: Université de Lille
+    org_url: https://www.univ-lille.fr/
+    location: Villeneuve d'Ascq, France
+    items:
+      - Mention très bien.
+      - Année de L3 passée en échange Erasmus (Université Adam Mickiewicz, Pologne).
+
+  - dates: Sept 2014 – Sept 2017
+    title: Bachelor ingénieur
+    org: École nationale supérieure d'informatique et de mathématiques appliquées de Grenoble (ENSIMAG)
+    org_url: https://ensimag.grenoble-inp.fr/
+    location: Saint-Martin-d'Hères, France
+    items:
+      - "<em>Filière :</em> Modélisation Mathématique, Imagerie et Simulation."
+      - "<em>Projets principaux :</em> Noyau de système d'exploitation (C/asm x86), compilateur orienté objet (ANTLR, Java), lissage de contours d'images (C), jeu de karting 3D (C++/OpenGL), gestionnaire de tournoi d'échecs (SQL), interpréteur MIPS (VHDL)."
+
+  - dates: Sept 2012 – Juin 2014
+    title: Classes préparatoires aux grandes écoles (CPGE)
+    org: Lycée Blaise Pascal
+    org_url: https://blaise-pascal.ent.auvergnerhonealpes.fr/
+    location: Clermont-Ferrand, France
+    items:
+      - Parcours mathématiques et physique (MPSI/MP) avec option informatique.
+
+  - dates: Juin 2012
+    title: Baccalauréat scientifique / sciences de l'ingénieur (S/SI)
+    org: Lycée Saint-Jacques de Compostelle
+    location: Le Puy-en-Velay, France
+    items:
+      - Mention bien, mention européenne (anglais).
+
+service:
+  - Membre élu au <strong>Conseil de laboratoire</strong> du LIG.
+  - <strong>Relecteur</strong> fréquent pour NeurIPS, ICLR, ICML, AAAI, TMLR (« Gold Reviewer » à ICML 2026, « Top Reviewer » à NeurIPS 2026).
+  - <strong>Présentations régulières</strong> aux séminaires de l'équipe GETALP.
+  - Gestion du matériel informatique et du dépôt GitLab de l'équipe GETALP.
+
+events:
+  - <strong>Participant</strong>, Winter School on Causality and XAI, 2025, Paris, France.
+  - <strong>Assistant pédagogique, bénévole et participant</strong>, école d'hiver <a href="https://lig-alps.imag.fr/" target="_blank">ALPS 2024</a>, Aussois, France.
+  - <strong>Participant</strong>, Workshop YSI-INEM 2023 « The transformation of economics and the role of economists in times of digital data », Venise, Italie.
+  - Membre de la <strong>chaire scientifique</strong>, conférence <a href="https://idmc.univ-lorraine.fr/calcul-2023-first-call-for-papers/" target="_blank">CaLCUL 2023</a> (annulée), Nancy, France.
+  - <strong>Bénévole</strong>, <a href="https://ltc.amu.edu.pl/" target="_blank">9e Conférence Langue et Technologie</a> (LTC'19), Poznań, Pologne.
+
+languages:
+  - { name: Français, level: Natif, detail: "Niveau CECRL : C2" }
+  - { name: Anglais, level: Capacité professionnelle complète, detail: "Score TOEIC : 990/990, niveau CECRL : C2" }
+  - { name: Polonais, level: Capacité professionnelle limitée, detail: "Niveau CECRL : B2–C1" }
+  - { name: Allemand, level: Intermédiaire, detail: "Niveau CECRL : B1" }
+  - { name: "Mandarin, japonais", level: Débutant, detail: "Niveau CECRL : A1–A2" }
+
+skills:
+  - { name: Langages, value: "Python 3, C, C++, JavaScript, HTML5/CSS3, Bash, Java, C#, Rust, asm x86, node.js, LaTeX, SQL, R" }
+  - { name: Logiciels et IDE, value: "Vim, PyCharm, CLion, Eclipse, Visual Studio, IntelliJ IDEA, Docker, Git, Maven, suite Unix, Libre/MS Office…" }
+  - { name: Bibliothèques, value: "PyTorch, transformers, peft, flair, pandas, spaCy, numpy, jQuery…" }
+
+interests:
+  - { name: Programmation, value: "Multiples projets personnels : outils d'aide à l'apprentissage des langues, simulateurs/optimiseurs pour jeux vidéo…" }
+  - { name: Cartographie open-source, value: "Contributions fréquentes à OpenStreetMap et à l'initiative humanitaire Humanitarian OpenStreetMap Team." }
+  - { name: Divers, value: "Randonnée en montagne, musique (accordéon diatonique, piano, guitare), dessin." }

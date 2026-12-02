@@ -1,0 +1,123 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import Icon from "../Icon.astro";
+import EventBox from "../home/EventBox.astro";
+import PublicationCard from "../publications/PublicationCard.astro";
+import { profile, news, newsOnHome, publications } from "../../data";
+import { formatMonth, localePath, obfuscateEmail, t, tr, type Lang } from "../../i18n";
+
+const { lang } = Astro.props as { lang: Lang };
+const selected = publications.filter((p) => p.selected);
+const recentNews = news.slice(0, newsOnHome);
+const cvPdf = profile.cv_pdf[lang] ?? profile.cv_pdf.en;
+---
+<BaseLayout lang={lang} sideBarActiveItemID="home">
+  <div class="max-w-4xl mx-auto">
+
+    <!-- ===== Header ===== -->
+    <div class="flex flex-col sm:flex-row items-center sm:items-end gap-6 mt-2 mb-5">
+      <img class="lg:hidden w-36 h-36 rounded-full object-cover" src={profile.photo} alt={`${t(lang, "photo.alt")} ${profile.name}`} />
+      <div class="text-center sm:text-left">
+        <h1 class="text-4xl md:text-5xl font-bold">{profile.name}</h1>
+        <div class="text-xl md:text-2xl font-semibold mt-2">{tr(profile.title, lang)}</div>
+        <div class="text-base opacity-70 mt-1">{tr(profile.affiliation, lang)}</div>
+      </div>
+    </div>
+
+    <!-- ===== Profile buttons (one line; labels hidden on narrow screens) ===== -->
+    <div class="relative flex flex-wrap md:flex-nowrap gap-1 md:gap-1.5 mb-8 justify-center sm:justify-start">
+      <a class="btn btn-sm btn-primary normal-case px-2 md:px-2.5" href={cvPdf} target="_blank"><Icon name="cv" size={16} />CV<span class="hidden md:inline -ml-1">(PDF)</span></a>
+
+      <!-- Email: plain text (no mailto link) in a bubble that unfolds on click -->
+      {profile.emails.length > 0 && (
+        <details class="email-popover sm:relative">
+          <summary class="btn btn-sm btn-outline btn-primary normal-case px-2 md:px-2.5 list-none [&::-webkit-details-marker]:hidden" title={t(lang, "home.email")} aria-label={t(lang, "home.email")}>
+            <Icon name="email" size={16} /><span class="hidden md:inline">{t(lang, "home.email")}</span>
+          </summary>
+          <div class="absolute z-20 top-full mt-2 inset-x-0 sm:inset-x-auto sm:left-0 sm:w-max rounded-box border border-base-300 bg-base-100 shadow-lg p-3 text-xs sm:text-sm">
+            <span class="email-arrow hidden sm:block absolute -top-1.5 left-5 w-3 h-3 rotate-45 bg-base-100 border-l border-t border-base-300"></span>
+            <ul class="space-y-1">
+              {profile.emails.map((e) => (
+                <li>
+                  <span class="font-mono">{obfuscateEmail(e.user, e.domain)}</span>
+                  <span class="opacity-60"> ({tr(e.label, lang)})</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </details>
+      )}
+
+      {profile.links.map((l) => (
+        <a class="btn btn-sm btn-ghost normal-case px-1.5 md:px-2.5" href={l.url} target="_blank" rel="noopener" title={l.label} aria-label={l.label}>
+          <Icon name={l.icon} size={16} /><span class="hidden md:inline">{l.label}</span>
+        </a>
+      ))}
+    </div>
+
+    <!-- ===== Job market banner ===== -->
+    {profile.job_search.enabled && (
+      <div role="alert" class="alert border-2 border-primary bg-primary/10 text-base-content mb-6 items-start">
+        <span class="text-primary"><Icon name="briefcase" size={28} /></span>
+        <div>
+          <h2 class="text-lg md:text-xl font-bold" set:html={tr(profile.job_search.headline, lang)} />
+          <p class="mt-1" set:html={tr(profile.job_search.text, lang)} />
+        </div>
+      </div>
+    )}
+
+    <!-- ===== Upcoming talks/posters ===== -->
+    <EventBox lang={lang} />
+
+    <!-- ===== Bio ===== -->
+    <section class="prose prose-lg max-w-none prose-a:text-primary prose-a:no-underline hover:prose-a:underline">
+      <h2>{t(lang, "home.about")}</h2>
+      {profile.bio.map((p) => <p set:html={tr(p, lang)} />)}
+    </section>
+    {profile.research_interests.length > 0 && (
+      <div class="flex flex-wrap gap-2 mt-4">
+        {profile.research_interests.map((r) => <span class="badge badge-lg badge-outline">{tr(r, lang)}</span>)}
+      </div>
+    )}
+
+    <!-- ===== News ===== -->
+    {recentNews.length > 0 && (
+      <section class="mt-10">
+        <h2 class="text-2xl font-bold mb-4">{t(lang, "home.news")}</h2>
+        <ul class="space-y-2">
+          {recentNews.map((n) => (
+            <li class="flex gap-4">
+              <span class="text-sm font-semibold opacity-60 w-20 shrink-0 pt-0.5">{formatMonth(n.date, lang)}</span>
+              <span set:html={tr(n.text, lang)} class="news-text" />
+            </li>
+          ))}
+        </ul>
+      </section>
+    )}
+
+    <!-- ===== Selected publications ===== -->
+    <section class="mt-10">
+      <div class="flex items-baseline justify-between mb-4">
+        <h2 class="text-2xl font-bold">{t(lang, "home.selected")}</h2>
+        <a class="link link-primary" href={localePath("/publications", lang)}>{t(lang, "home.allPubs")}</a>
+      </div>
+      <div class="grid gap-4">
+        {selected.map((p) => <PublicationCard pub={p} lang={lang} />)}
+      </div>
+    </section>
+  </div>
+</BaseLayout>
+
+<script>
+  // Close the email bubble when clicking anywhere else.
+  document.addEventListener("click", (ev) => {
+    document.querySelectorAll<HTMLDetailsElement>("details.email-popover[open]").forEach((d) => {
+      if (!d.contains(ev.target as Node)) d.open = false;
+    });
+  });
+</script>
+
+<style is:global>
+  .news-text a { color: hsl(var(--p)); }
+  .news-text a:hover { text-decoration: underline; }
+</style>

@@ -1,0 +1,10 @@
+---
+import { profile } from "../data";
+import { t, type Lang } from "../i18n";
+const { lang } = Astro.props as { lang: Lang };
+const year = new Date().getFullYear();
+---
+<footer class="text-center text-xs opacity-60 py-8">
+  © {year} {profile.name} · {t(lang, "footer.built")} <a class="link" href="https://astro.build" target="_blank" rel="noopener">Astro</a>,
+  {t(lang, "footer.template")} <a class="link" href="https://github.com/manuelernestog/astrofy" target="_blank" rel="noopener">Astrofy</a>{t(lang, "footer.templateEnd")}
+</footer>

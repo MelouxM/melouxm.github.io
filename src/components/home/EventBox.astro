@@ -1,0 +1,43 @@
+---
+// Highlighted box for upcoming events (src/data/news.yaml → events).
+// Hidden at build time once `until` is past, and also in the browser,
+// so it disappears on time even if the site isn't rebuilt.
+import Icon from "../Icon.astro";
+import { upcomingEvents } from "../../data";
+import { tr, type Lang } from "../../i18n";
+const { lang } = Astro.props as { lang: Lang };
+---
+{upcomingEvents.map((ev) => (
+  <section class="upcoming-event card border-2 border-secondary/40 bg-secondary/5 mb-6" data-until={ev.until}>
+    <div class="card-body p-5 md:p-6 gap-3">
+      <div class="flex items-center gap-2 text-secondary">
+        <Icon name="calendar" />
+        <h2 class="text-xl md:text-2xl font-bold">{tr(ev.title, lang)}</h2>
+      </div>
+      {ev.text && <p class="text-base" set:html={tr(ev.text, lang)} />}
+      <ul class="grid gap-3">
+        {ev.sessions.map((s) => {
+          const kind = tr(s.kind, lang);
+          return (
+            <li class="flex flex-col md:flex-row md:items-start gap-1 md:gap-4 rounded-lg bg-base-100 border border-base-300 p-3">
+              <div class="flex items-center gap-2 md:w-56 shrink-0">
+                <span class:list={["badge font-semibold", /oral/i.test(kind) ? "badge-accent" : "badge-secondary badge-outline"]}>{kind}</span>
+                <span class="text-sm font-semibold whitespace-nowrap">{tr(s.date, lang)}</span>
+              </div>
+              <div class="text-sm">
+                {s.url ? <a class="font-semibold link link-hover" href={s.url} target="_blank" rel="noopener">{s.paper}</a> : <span class="font-semibold">{s.paper}</span>}
+                {s.where && <div class="opacity-75">{tr(s.where, lang)}</div>}
+              </div>
+            </li>
+          );
+        })}
+      </ul>
+    </div>
+  </section>
+))}
+<script>
+  const today = new Date().toISOString().slice(0, 10);
+  document.querySelectorAll<HTMLElement>(".upcoming-event").forEach((el) => {
+    if ((el.dataset.until || "9999") < today) el.remove();
+  });
+</script>

@@ -1,0 +1,180 @@
+# =====================================================================
+#  ENGLISH CV (the /cv page). Mirrors EN_CV/main.tex.
+#  The French version is cv.fr.yaml (mirrors FR_CV/main.tex).
+#  Publications, talks and posters are NOT repeated here: the CV page pulls
+#  them from publications.yaml and talks.yaml.
+#
+#  Timeline entries (experience, teaching, education):
+#    dates, title, org, org_url (optional), location, items (bullet list)
+#  `intro` (optional) is a sentence shown before the bullets.
+#  Text fields accept simple inline HTML (<em>, <a href="...">).
+#
+#  When you update main.tex, update the matching block here
+#  (each \cventry{dates}{title}{org}{location}{}{items} maps 1:1).
+# =====================================================================
+
+experience:
+  - dates: Oct 2026 – Aug 2027
+    title: Teaching and Research Fellow (ATER)
+    org: Institut Universitaire de Technologie 2 de Grenoble (IUT2)
+    org_url: https://iut2.univ-grenoble-alpes.fr/
+    location: Grenoble, France
+    items:
+      - Full-time teaching service (176 hours) in the computer science department, alongside research activities.
+      - Research conducted in the context of my PhD.
+
+  - dates: Feb 2026 – Apr 2026
+    title: Visiting PhD student
+    org: École Polytechnique Fédérale de Lausanne (EPFL)
+    org_url: https://www.epfl.ch/en/
+    location: Lausanne, Switzerland
+    items:
+      - Research conducted within the <a href="https://dlab.epfl.ch/" target="_blank">DLab</a> team under the supervision of Robert West.
+
+  - dates: Oct 2023 – Sep 2026
+    title: PhD student
+    org: Laboratoire d'Informatique de Grenoble (LIG) / CNRS
+    org_url: https://www.liglab.fr/en
+    location: Saint-Martin-d'Hères, France
+    items:
+      - "<em>Topic:</em> Causal machine learning for the study of large language models."
+      - Research conducted within the <a href="https://lig-getalp.imag.fr/" target="_blank">GETALP</a> team under the supervision of François Portet and Maxime Peyrard.
+
+  - dates: Mar 2023 – Aug 2023
+    title: Laboratory intern
+    org: Laboratoire Lorrain de Recherche en Informatique et ses Applications (LORIA)
+    org_url: https://www.loria.fr/en/
+    location: Vandœuvre-lès-Nancy, France
+    items:
+      - "<em>Topic:</em> Cost-efficient continual learning for large pre-trained language models."
+      - Conducted within the <a href="https://synalp.loria.fr/" target="_blank">SyNaLP</a> team under the supervision of Christophe Cerisara.
+
+  - dates: Feb 2020 – Aug 2021
+    title: Associate
+    org: Samsung Research Poland & Adam Mickiewicz University
+    org_url: https://research.samsung.com/srpol
+    location: Poznań, Poland
+    items:
+      - Associate within the joint project “Research in Natural Language Processing”.
+      - Conducted various NLP and machine learning tasks for the development of Samsung products.
+      - Attended and presented in weekly seminars on language modeling and discourse analysis.
+
+  - dates: Jun 2016 – Aug 2016
+    title: Intern (8 weeks) / assistant engineer (1 week)
+    org: id3 Technologies
+    org_url: https://id3.eu/
+    location: Le Fontanil-Cornillon, France
+    items:
+      - Algorithmically generated and filtered a database of over a million pictures of celebrities with a 0.1% error rate to train a facial recognition algorithm.
+      - Internship extended into a fixed-term contract for one additional week.
+
+teaching:
+  - dates: Oct 2026 – Aug 2027
+    title: Teaching fellow (ATER, 176 hours)
+    org: Institut Universitaire de Technologie 2 de Grenoble (IUT2)
+    org_url: https://iut2.univ-grenoble-alpes.fr/
+    location: Grenoble, France
+    intro: "Teaching in the Bachelor's-level University Bachelor of Technology (BUT) in Computer Science:"
+    items:
+      - C programming (R3.15), practicals
+      - Software development quality (C++, R3.04 + R3.02), practicals
+      - Computer networks (R3.06), practicals
+      - Introduction to operating systems and their functioning (Linux, R1.04), practicals
+
+  - dates: Sep 2023 – Sep 2026
+    title: Part-time lecturer (216.8 hours)
+    org: Université Grenoble Alpes
+    org_url: https://univ-grenoble-alpes.fr/
+    location: Saint-Martin-d'Hères, France
+    items:
+      - "Sep 2026 (38h): Courses from the ATER position (see above)."
+      - "Apr 2026 – Jun 2026 (practicals, 26h): Introduction to network services (R2.04) / Communication and low-level operations (R2.05), BSc in computer science, first year."
+      - "Oct 2025 – Dec 2025 (lectures and practicals, 36h): Automatic text generation, MSc in Language Technologies (IDL), second year."
+      - "Oct 2024 – Dec 2024 (lectures and practicals, 11h): Automatic text generation, MSc in Language Technologies (IDL), second year."
+      - "Sep 2024 – Oct 2024 (practicals, 5.3h): Advanced machine learning models, MSc in Language Technologies (IDL), second year."
+      - "Sep 2024 – Dec 2024 (lectures and tutorials, 38h): Computer methods and programming techniques (INF101), first year."
+      - "Jan 2024 – Mar 2024 (tutorials, 18h): Introduction to logic (INF432), BSc in Mathematics and Computer Science (MIN), second year."
+      - "Sep 2023 – Dec 2023 (lectures, tutorials and practicals, 43.5h): Computer methods and programming techniques (INF101), BSc in Computer Science, Mathematics and Applications (IMA), first year."
+
+  - dates: Sep 2021 – Jun 2023
+    title: Tutor (54 hours)
+    org: Université de Lorraine
+    org_url: https://www.univ-lorraine.fr/en/
+    location: Nancy, France
+    items:
+      - "Tutor for MSc students in Language Sciences. Subjects involved: Python, Formal logic and Data Science."
+
+education:
+  - dates: Sep 2021 – Sep 2023
+    title: MSc in Natural Language Processing
+    org: Université de Lorraine
+    org_url: https://www.univ-lorraine.fr/en/
+    location: Nancy, France
+    items:
+      - Valedictorian, pass with distinction. Holder of the ORION scholarship.
+      - "<em>Software project:</em> Web application for French oral vowel pronunciation training."
+      - "<em>Supervised project:</em> Corpus analysis of the ideological evolution of American scholars in law and economics. In cooperation with the <a href=\"https://beta-economics.fr/en/home/\" target=\"_blank\">BETA</a> lab (Nancy)."
+
+  - dates: Sep 2017 – Sep 2020
+    title: BA in Polish studies
+    org: Université de Lille
+    org_url: https://www.univ-lille.fr/
+    location: Villeneuve d'Ascq, France
+    items:
+      - Pass with distinction.
+      - "Third year: Erasmus exchange student at <a href=\"https://amu.edu.pl/en\" target=\"_blank\">Adam Mickiewicz University</a> in Poznań, Poland."
+
+  - dates: Sep 2014 – Sep 2017
+    title: BSc in Engineering
+    org: École nationale supérieure d'informatique et de mathématiques appliquées de Grenoble (ENSIMAG)
+    org_url: https://ensimag.grenoble-inp.fr/en
+    location: Saint-Martin-d'Hères, France
+    items:
+      - "<em>Path:</em> Mathematical modeling, imaging and simulations."
+      - "<em>Main projects:</em> Operating system kernel (C/asm x86), object-oriented compiler (ANTLR, Java), image edge smoothing (C), 3D karting game (C++/OpenGL), chess tournament manager (SQL), MIPS interpreter (VHDL)."
+
+  - dates: Sep 2012 – Jun 2014
+    title: Preparatory classes to higher schools (CPGE)
+    org: Lycée Blaise Pascal
+    org_url: https://blaise-pascal.ent.auvergnerhonealpes.fr/
+    location: Clermont-Ferrand, France
+    items:
+      - Mathematics and physics path (MPSI/MP) with a computer science course.
+
+  - dates: Jun 2012
+    title: Baccalauréat
+    org: Lycée Saint-Jacques de Compostelle
+    location: Le Puy-en-Velay, France
+    items:
+      - Science path with engineering specialization (S/SI). Pass with distinction, European section (English).
+
+# Simple bullet lists. Use <strong> for emphasis like in the LaTeX CV.
+service:
+  - Elected member of the <strong>laboratory council</strong> of LIG.
+  - <strong>Frequent reviewer</strong> for NeurIPS, ICLR, ICML, AAAI, TMLR (<strong>Gold Reviewer</strong> at ICML 2026, <strong>Top Reviewer</strong> at NeurIPS 2026).
+  - <strong>Frequent presentations</strong> in the GETALP team seminars.
+  - Hardware and GitLab manager within the GETALP team.
+
+events:
+  - <strong>Participant</strong>, Winter School on Causality and XAI, 2025, Paris, France.
+  - <strong>Teaching assistant, volunteer and participant</strong>, <a href="https://lig-alps.imag.fr/" target="_blank">ALPS 2024 winter school</a>, Aussois, France.
+  - <strong>Participant</strong>, YSI-INEM Workshop 2023 “The transformation of economics and the role of economists in times of digital data”, Venice, Italy.
+  - Member of the <strong>scientific chair</strong>, <a href="https://idmc.univ-lorraine.fr/calcul-2023-first-call-for-papers/" target="_blank">CaLCUL 2023</a> conference (cancelled), Nancy, France.
+  - <strong>Helper</strong>, <a href="https://ltc.amu.edu.pl/" target="_blank">9th Language and Technology Conference</a> (LTC'19), Poznań, Poland.
+
+languages:
+  - { name: French, level: Native, detail: "CEFR level: C2" }
+  - { name: English, level: Full fluency, detail: "TOEIC score: 990/990, CEFR level: C2" }
+  - { name: Polish, level: Advanced, detail: "CEFR level: B2–C1" }
+  - { name: German, level: Intermediate, detail: "CEFR level: B1" }
+  - { name: "Chinese, Japanese", level: Beginner, detail: "CEFR level: A1–A2" }
+
+skills:
+  - { name: Languages, value: "Python 3, C, JavaScript, HTML5/CSS3, C++, C#, Java, Bash, asm x86, node.js, LaTeX, SQL, R" }
+  - { name: Software and IDEs, value: "Vim, PyCharm, Eclipse, Visual Studio, IntelliJ IDEA, Docker, Git, Maven, Unix suite, Libre/MS Office…" }
+  - { name: Libraries, value: "PyTorch, transformers, peft, flair, pandas, spaCy, numpy, jQuery…" }
+
+interests:
+  - { name: Programming, value: "Many personal projects: language learning help tools, optimizers/simulators for video games…" }
+  - { name: Open-source cartography, value: "Frequent contributions to OpenStreetMap and the Humanitarian OpenStreetMap Team." }
+  - { name: Miscellaneous, value: "Mountaineering, music (accordion, piano, guitar), drawing." }

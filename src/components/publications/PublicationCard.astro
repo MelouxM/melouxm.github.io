@@ -1,0 +1,82 @@
+---
+// One card per paper:
+//   Title
+//   Authors
+//   Citation: "In <full venue>. Oral." + "Also in <other venue>." lines
+//   [Project page] [venue buttons...] [Code] [extras]              [arXiv]
+//   ▸ Abstract
+import Icon from "../Icon.astro";
+import { profile, type Publication } from "../../data";
+import { t, tr, type Lang } from "../../i18n";
+interface Props { pub: Publication; lang: Lang }
+const { pub, lang } = Astro.props;
+
+const onlyPreprints = pub.versions.every((v) => v.kind === "preprint");
+// Published versions get a citation line and a venue button;
+// preprints of published papers only get the (right-aligned) arXiv button.
+const venues = pub.versions.filter((v) => onlyPreprints || v.kind !== "preprint");
+const preprintLinks = onlyPreprints ? [] : pub.versions.filter((v) => v.kind === "preprint" && v.url);
+const venueButtons = venues.filter((v) => v.url);
+const extraLinks = [
+  ...pub.versions.flatMap((v) => v.links.map((l) => ({ label: `${v.short} ${tr(l.label, lang)}`, url: l.url }))),
+  ...pub.links.map((l) => ({ label: tr(l.label, lang), url: l.url })),
+];
+const hasLeftButtons = !!pub.website || venueButtons.length > 0 || !!pub.code || extraLinks.length > 0;
+const titleUrl = pub.website ?? venueButtons[0]?.url ?? preprintLinks[0]?.url;
+const isMe = (a: string) => a.normalize("NFC") === profile.name.normalize("NFC");
+const venueText = (v: (typeof venues)[number]) => {
+  const name = tr(v.venue, lang);
+  return name.includes(String(v.year)) ? name : `${name}, ${v.year}`;
+};
+const highlight = (note: string) => /oral|spotlight|award|best|prix/i.test(note);
+---
+<article id={pub.id} class="pub-card card bg-base-100 border border-base-300 shadow-sm hover:shadow-md transition-shadow scroll-mt-20">
+  <div class="card-body p-5 gap-1.5">
+    <h3 class="text-lg md:text-xl font-bold leading-snug">
+      {titleUrl ? <a class="link-hover" href={titleUrl} target="_blank" rel="noopener">{pub.title}</a> : pub.title}
+    </h3>
+    <p class="text-sm md:text-base">
+      {pub.authors.map((a, i) => (
+        <>{isMe(a) ? <strong>{a}</strong> : a}{i < pub.authors.length - 1 ? ", " : "."}</>
+      ))}
+    </p>
+
+    <!-- Citation -->
+    <div class="text-sm md:text-base space-y-0.5">
+      {venues.map((v, i) => (
+        <p>
+          {v.kind !== "preprint" && <span class="opacity-80">{t(lang, i === 0 ? "cite.in" : "cite.alsoIn")} </span>}
+          <em>{venueText(v)}</em>.
+          {v.note.map((n) => <span class:list={["pub-note", highlight(tr(n, lang)) ? "pub-note-hl" : "pub-note-plain"]}>{tr(n, lang)}</span>)}
+        </p>
+      ))}
+    </div>
+
+    <!-- Buttons -->
+    {(hasLeftButtons || preprintLinks.length > 0) && (
+      <div class="flex flex-wrap items-center gap-2 mt-2">
+        {pub.website && <a class="btn btn-sm btn-primary normal-case" href={pub.website} target="_blank" rel="noopener"><Icon name="external" size={16} />{t(lang, "pub.project")}</a>}
+        {venueButtons.map((v) => <a class="btn btn-sm btn-outline btn-primary normal-case" href={v.url} target="_blank" rel="noopener" title={tr(v.venue, lang)}>{v.short}</a>)}
+        {pub.code && <a class="btn btn-sm btn-outline normal-case" href={pub.code} target="_blank" rel="noopener"><Icon name="github" size={16} />{t(lang, "pub.code")}</a>}
+        {extraLinks.map((l) => <a class="btn btn-sm btn-outline normal-case" href={l.url} target="_blank" rel="noopener">{l.label}</a>)}
+        {preprintLinks.map((v) => (
+          <a class:list={["btn btn-sm btn-outline normal-case", { "sm:ml-auto": hasLeftButtons }]} href={v.url} target="_blank" rel="noopener"><Icon name="paper" size={16} />{v.short}</a>
+        ))}
+      </div>
+    )}
+
+    {pub.abstract && (
+      <details class="mt-1">
+        <summary class="cursor-pointer text-sm font-semibold text-primary select-none w-fit">{t(lang, "pub.abstract")}</summary>
+        <p class="mt-2 text-sm text-justify leading-relaxed opacity-90" lang="en">{pub.abstract}</p>
+      </details>
+    )}
+  </div>
+</article>
+
+<style is:global>
+  /* Oral / Spotlight / Position paper labels: same height as the citation line */
+  .pub-note { @apply inline-block ml-1.5 px-2 rounded-md font-semibold not-italic text-[0.9em]; line-height: inherit; }
+  .pub-note-hl { @apply bg-accent text-accent-content; }
+  .pub-note-plain { @apply bg-base-200 border border-base-300; }
+</style>

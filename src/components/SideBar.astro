@@ -1,0 +1,30 @@
+---
+import SideBarFooter from "./SideBarFooter.astro";
+import SideBarMenu from "./SideBarMenu.astro";
+import Toggles from "./Toggles.astro";
+import { profile } from "../data";
+import { localePath, t, tr, type Lang } from "../i18n";
+const { sideBarActiveItemID, lang } = Astro.props as { sideBarActiveItemID?: string; lang: Lang };
+---
+
+<div class="drawer-side z-40">
+  <label for="my-drawer" class="drawer-overlay"></label>
+  <aside class="px-2 pt-2 h-auto min-h-full w-[19rem] bg-base-200 text-base-content flex flex-col">
+    <div class="hidden lg:flex justify-end"><Toggles lang={lang} /></div>
+    <div class="w-fit mx-auto mt-2 mb-3">
+      <a href={localePath("/", lang)}>
+        <div class="avatar transition ease-in-out hover:scale-[102%] block m-auto">
+          <div class="w-[13rem]">
+            <img class="mask mask-circle" width="300" height="300" src={profile.photo} alt={`${t(lang, "photo.alt")} ${profile.name}`} />
+          </div>
+        </div>
+      </a>
+    </div>
+    <div class="text-center mb-4 px-4">
+      <div class="text-xl font-bold">{profile.name}</div>
+      <div class="text-sm opacity-70">{tr(profile.title, lang)}</div>
+    </div>
+    <SideBarMenu lang={lang} sideBarActiveItemID={sideBarActiveItemID} />
+    <SideBarFooter />
+  </aside>
+</div>
