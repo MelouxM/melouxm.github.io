@@ -1,0 +1,34 @@
+---
+// Light/dark theme button + English/French switch.
+import Icon from "./Icon.astro";
+import { localePath, t, type Lang } from "../i18n";
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const other: Lang = lang === "en" ? "fr" : "en";
+const otherHref = localePath(Astro.url.pathname, other);
+---
+<div class="flex items-center gap-1">
+  <a href={otherHref} hreflang={other} class="btn btn-ghost btn-sm font-semibold normal-case gap-1" title={t(lang, "lang.switch")} aria-label={t(lang, "lang.switch")}>
+    <span class:list={[{ "opacity-40": lang !== "en" }]}>EN</span><span class="opacity-40">/</span><span class:list={[{ "opacity-40": lang !== "fr" }]}>FR</span>
+  </a>
+  <button type="button" class="theme-toggle btn btn-ghost btn-sm btn-square" title={t(lang, "theme.toggle")} aria-label={t(lang, "theme.toggle")}>
+    <span class="theme-icon-light"><Icon name="moon" size={20} /></span>
+    <span class="theme-icon-dark"><Icon name="sun" size={20} /></span>
+  </button>
+</div>
+
+<style is:global>
+  [data-theme="dark"] .theme-icon-light { display: none; }
+  [data-theme="light"] .theme-icon-dark { display: none; }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLButtonElement>(".theme-toggle").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const root = document.documentElement;
+      const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      root.setAttribute("data-theme", next);
+      try { localStorage.setItem("theme", next); } catch (e) {}
+    });
+  });
+</script>

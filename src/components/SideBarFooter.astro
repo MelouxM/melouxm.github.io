@@ -1,0 +1,11 @@
+---
+import Icon from "./Icon.astro";
+import { profile } from "../data";
+---
+<div class="px-4 pb-5 pt-2 flex flex-wrap gap-x-4 gap-y-3 justify-center sticky bottom-0 bg-base-200">
+  {profile.links.map((l) => (
+    <a href={l.url} target="_blank" rel="noopener" aria-label={l.label} title={l.label} class="hover:text-primary">
+      <Icon name={l.icon} />
+    </a>
+  ))}
+</div>

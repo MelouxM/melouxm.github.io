@@ -1,0 +1,27 @@
+{
+  "name": "melouxm-website",
+  "description": "Personal academic website of Maxime Méloux (built from the Astrofy template).",
+  "type": "module",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "astro dev",
+    "start": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "astro": "astro"
+  },
+  "dependencies": {
+    "@astrojs/mdx": "^1.0.3",
+    "@astrojs/sitemap": "3.1.5",
+    "@astrojs/tailwind": "^5.0.0",
+    "astro": "^3.2.3",
+    "daisyui": "^3.2.1",
+    "dayjs": "^1.11.9",
+    "js-yaml": "^4.1.0",
+    "sharp": "^0.32.5"
+  },
+  "devDependencies": {
+    "@tailwindcss/typography": "^0.5.10"
+  }
+}

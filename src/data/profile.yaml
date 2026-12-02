@@ -1,0 +1,128 @@
+# =====================================================================
+#  PROFILE — name, bio, contact links, job-search banner.
+#
+#  Text that differs between languages is written as
+#      field:
+#        en: English text
+#        fr: Texte en français
+#  A plain string is used for both languages. If `fr` is missing, the
+#  English text is used on the French site.
+#  Text fields accept simple inline HTML (<a href="...">, <em>, <strong>).
+# =====================================================================
+
+name: Maxime Méloux
+title:
+  en: PhD candidate in Computer Science
+  fr: Doctorant en informatique
+affiliation: Université Grenoble Alpes · LIG (GETALP)
+
+# Replace with your own picture: drop e.g. `photo.jpg` in /public and set
+# `photo: /photo.jpg`. A square image of at least 400×400 px works best.
+photo: /profile-placeholder.svg
+
+# ---------------------------------------------------------------------
+#  Job-search banner (home page, very top). Set `enabled: false` to hide.
+# ---------------------------------------------------------------------
+job_search:
+  enabled: true
+  headline:
+    en: I am looking for a postdoc starting September 2027.
+    fr: Je recherche un postdoc à partir de septembre 2027.
+  text:
+    en: >-
+      I am looking for a postdoctoral position. My main interests include interpretability and
+      causality for machine learning, but I am open to other interesting research directions.
+      Feel free to reach out!
+    fr: >-
+      Je recherche un poste de postdoctorant. Mes principaux centres d'intérêt sont l'interprétabilité
+      et la causalité en apprentissage automatique, mais je reste ouvert à d'autres directions de
+      recherche intéressantes. N'hésitez pas à me contacter !
+
+# ---------------------------------------------------------------------
+#  Bio (home page). One entry per paragraph.
+# ---------------------------------------------------------------------
+bio:
+  - en: >-
+      I am a PhD candidate in computer science at the
+      <a href="https://www.liglab.fr/en" target="_blank">Grenoble Informatics Laboratory (LIG)</a>,
+      Université Grenoble Alpes, in the <a href="https://lig-getalp.imag.fr/" target="_blank">GETALP</a> team,
+      supervised by François Portet and Maxime Peyrard.
+      I am currently also a teaching and research fellow (ATER) at
+      <a href="https://iut2.univ-grenoble-alpes.fr/" target="_blank">IUT2 Grenoble</a>.
+    fr: >-
+      Je suis doctorant en informatique au
+      <a href="https://www.liglab.fr/fr" target="_blank">Laboratoire d'Informatique de Grenoble (LIG)</a>,
+      Université Grenoble Alpes, dans l'équipe <a href="https://lig-getalp.imag.fr/fr/" target="_blank">GETALP</a>,
+      sous la direction de François Portet et Maxime Peyrard.
+      Je suis également attaché temporaire d'enseignement et de recherche (ATER) à
+      l'<a href="https://iut2.univ-grenoble-alpes.fr/" target="_blank">IUT2 de Grenoble</a>.
+  - en: >-
+      Modern AI systems, and large language models in particular, are complex systems that we build
+      and increasingly depend on, yet cannot explain. My research aims to bring the standards of scientific
+      explanation (explicit criteria, testable claims and quantified uncertainty) to how we explain them.
+      Drawing on causality, statistics and the philosophy of science, my thesis asks what makes an explanation
+      of a neural network <em>valid</em>, whether it is <em>unique</em>, and how much we can <em>rely on</em> it.
+    fr: >-
+      Les systèmes d'IA modernes, et en particulier les grands modèles de langage, sont des systèmes complexes
+      que nous construisons et sur lesquels nous nous appuyons de plus en plus, sans pour autant savoir les expliquer.
+      Mes recherches visent à appliquer les standards de l'explication scientifique (critères explicites,
+      hypothèses testables et incertitude quantifiée) à la façon dont nous les expliquons. En m'appuyant sur la
+      causalité, les statistiques et la philosophie des sciences, ma thèse cherche à déterminer ce qui rend une
+      explication d'un réseau de neurones <em>valide</em>, si elle est <em>unique</em>, et à quel point nous
+      pouvons nous y <em>fier</em>.
+  - en: >-
+      In 2026, I was a visiting PhD student in Robert West's <a href="https://dlab.epfl.ch/" target="_blank">DLab</a>
+      at EPFL. Before my PhD, I studied a variety of things, including natural language processing at Université
+      de Lorraine, engineering at ENSIMAG, and Polish studies at Université de Lille. I previously also worked on
+      NLP for Samsung Research Poland.
+    fr: >-
+      En 2026, j'ai été doctorant invité au <a href="https://dlab.epfl.ch/" target="_blank">DLab</a> de Robert West
+      à l'EPFL. Avant ma thèse, j'ai étudié des domaines variés, dont le traitement automatique des langues à
+      l'Université de Lorraine, l'ingénierie à l'ENSIMAG et le polonais à l'Université de Lille. J'ai également
+      travaillé sur le TAL pour Samsung Research Poland.
+
+research_interests:
+  - { en: Interpretability, fr: Interprétabilité }
+  - { en: Causality for machine learning, fr: Causalité en apprentissage automatique }
+  - { en: Causal abstraction, fr: Abstraction causale }
+  - { en: Statistical inference, fr: Inférence statistique }
+  - { en: Large language models, fr: Grands modèles de langage }
+
+# ---------------------------------------------------------------------
+#  Emails: shown as plain text like "maxime [dot] meloux [at] ...", with no
+#  clickable mailto link, so spam bots don't harvest them easily.
+# ---------------------------------------------------------------------
+emails:
+  - label: { en: university, fr: universitaire }
+    user: maxime.meloux
+    domain: univ-grenoble-alpes.fr
+  - label: { en: personal, fr: personnel }
+    user: maxime.meloux
+    domain: protonmail.com
+
+# Profile links (buttons on the home page, icons in the sidebar).
+# `icon` must be one of: github, linkedin, bluesky, scholar, orcid, openreview.
+links:
+  - label: GitHub
+    icon: github
+    url: https://github.com/MelouxM
+  - label: LinkedIn
+    icon: linkedin
+    url: https://www.linkedin.com/in/maxime-meloux/
+  - label: Bluesky
+    icon: bluesky
+    url: https://bsky.app/profile/maximemeloux.bsky.social
+  - label: Scholar
+    icon: scholar
+    url: https://scholar.google.fr/citations?user=AHAfAxkAAAAJ
+  - label: ORCID
+    icon: orcid
+    url: https://orcid.org/0000-0002-9657-9525
+  - label: OpenReview
+    icon: openreview
+    url: https://openreview.net/profile?id=~Maxime_Méloux1
+
+# PDF versions of the CV (files live in /public/cv/).
+cv_pdf:
+  en: /cv/Maxime_Meloux_CV_EN.pdf
+  fr: /cv/Maxime_Meloux_CV_FR.pdf

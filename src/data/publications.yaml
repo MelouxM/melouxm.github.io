@@ -1,0 +1,264 @@
+# =====================================================================
+#  PUBLICATIONS — one entry per paper (one card on the website).
+#
+#  A paper that appeared in several places (arXiv preprint, workshop,
+#  main conference...) is ONE entry with several `versions`. List the
+#  versions from most to least important: the first one gives the card's
+#  main venue badge and its year.
+#
+#  Fields:
+#    id         short unique slug (used for anchors: /publications#dead-salmons)
+#    title      paper title
+#    authors    list of names; your own name is highlighted automatically
+#    selected   true → also shown under "Selected publications" on home page
+#    website    (optional) project page → "Project page" button
+#    code       (optional) code repository → "Code" button
+#    links      (optional) extra buttons: {label, url}
+#    abstract   (optional) shown in a collapsible "Abstract" section
+#    versions:
+#      - venue    full venue name, shown in the citation ("In <venue>.")
+#                 The year is appended unless the name already contains it.
+#        short    short name, used as the label of this version's button
+#        year     year of this version
+#        kind     conference | workshop | journal | preprint
+#        note     (optional) badge(s) after the citation: one label (Oral) or a
+#                 list ([Position paper, Oral]). Oral/Spotlight/award are highlighted.
+#        url      (optional) link → a button labelled with `short`.
+#                 Preprint links (arXiv) of published papers go to the right.
+#        links    (optional) extra small buttons, labelled "<short> <label>"
+#
+#  Talks and posters live in talks.yaml.
+# =====================================================================
+
+- id: dead-salmons
+  title: The Dead Salmons of AI Interpretability
+  authors: [Maxime Méloux, Giada Dirupo, François Portet, Maxime Peyrard]
+  selected: true
+  website: https://melouxm.github.io/dead-salmons-web/
+  versions:
+    - venue: Conference on Neural Information Processing Systems (NeurIPS 2026)
+      short: NeurIPS 2026
+      year: 2026
+      kind: conference
+      note: [{ en: Position paper, fr: Article de position }, Oral]
+      url: https://neurips.cc/virtual/2026/oral/176361
+    - venue: Mechanistic Interpretability Workshop at ICML 2026
+      short: ICML 2026 MI Workshop
+      year: 2026
+      kind: workshop
+      url: https://openreview.net/forum?id=6ijbFHrAbY
+    - venue: arXiv preprint
+      short: arXiv
+      year: 2025
+      kind: preprint
+      url: https://arxiv.org/abs/2512.18792
+  abstract: >-
+    In a striking neuroscience study, the authors placed a dead salmon in an MRI scanner and showed it
+    images of humans in social situations. Astonishingly, standard analyses of the time reported brain
+    regions predictive of social emotions. The explanation, of course, was not supernatural cognition but
+    a cautionary tale about misapplied statistical inference. In AI interpretability, reports of similar
+    "dead salmon" artifacts abound: feature attribution, probing, sparse auto-encoding, and even causal
+    analyses can produce plausible-looking explanations for randomly initialized neural networks. In this
+    work, we examine this phenomenon and argue for a pragmatic statistical-causal reframing: explanations
+    of computational systems should be treated as parameters of a (statistical) model, inferred from
+    computational traces. This perspective goes beyond simply measuring statistical variability of
+    explanations due to finite sampling of input data; interpretability methods become statistical
+    estimators, and findings should be tested against explicit and meaningful alternative computational
+    hypotheses, with uncertainty quantified with respect to the postulated statistical model. It also
+    highlights important theoretical issues, such as the identifiability of common interpretability
+    queries, which we argue is critical to understand the field's susceptibility to false discoveries,
+    poor generalizability, and high variance. More broadly, situating interpretability within the
+    standard toolkit of statistical inference opens promising avenues for future work aimed at turning AI
+    interpretability into a pragmatic and rigorous science.
+
+- id: causal-abstraction-error
+  title: Validating Causal Abstraction Metrics on Simulated Complex Systems
+  authors: [Maxime Méloux, Tiago Pimentel, François Portet, Maxime Peyrard]
+  selected: true
+  website: https://melouxm.github.io/CAE-web/
+  versions:
+    - venue: Conference on Neural Information Processing Systems (NeurIPS 2026)
+      short: NeurIPS 2026
+      year: 2026
+      kind: conference
+      url: https://neurips.cc/virtual/2026/poster/149449
+    - venue: Mechanistic Interpretability Workshop at ICML 2026
+      short: ICML 2026 MI Workshop
+      year: 2026
+      kind: workshop
+      note: Spotlight
+      url: https://openreview.net/forum?id=hpyVULfQjb
+    - venue: arXiv preprint
+      short: arXiv
+      year: 2026
+      kind: preprint
+      url: https://arxiv.org/abs/2607.00267
+  abstract: >-
+    A central goal of science is to produce valid explanations of complex systems: high-level causal
+    accounts that faithfully reflect the behavior of lower-level mechanisms. Yet no consensus exists on
+    how to measure whether a proposed high-level explanation is actually valid. We introduce a benchmark
+    of ten complex systems spanning both discrete and continuous state spaces, as well as static and
+    dynamical regimes, each equipped with consensual ground-truth causal explanations and invalid
+    contrastive conditions. Within a unified causal abstraction framework, we systematically evaluate over
+    thirty candidate metrics drawn from observational, functional, information-theoretic, and causal
+    families. Our results show that only the latter reliably discriminates valid from invalid
+    abstractions, and only when incorporating faithfulness testing over unmapped variables. Building on
+    these findings, we introduce the Causal Abstraction Error (CAE), a continuous validity metric with an
+    explicit faithfulness test, which passes all discrimination tests across every system and can
+    converge with as few as 30 sampled interventions. We offer it as a general-purpose metric for the
+    discovery and validation of high-level explanations.
+
+- id: mi-statistical-estimation
+  title: "Mechanistic Interpretability as Statistical Estimation: A Variance Analysis"
+  authors: [Maxime Méloux, François Portet, Maxime Peyrard]
+  selected: true
+  versions:
+    - venue: International Conference on Machine Learning (ICML 2026)
+      short: ICML 2026
+      year: 2026
+      kind: conference
+      url: https://openreview.net/forum?id=Z7KqxFpWzN
+    - venue: "Mechanistic Interpretability Workshop at NeurIPS 2025 (as “Mechanistic Interpretability as Statistical Estimation: A Variance Analysis of EAP-IG”)"
+      short: NeurIPS 2025 MI Workshop
+      year: 2025
+      kind: workshop
+    - venue: arXiv preprint
+      short: arXiv
+      year: 2025
+      kind: preprint
+      url: https://arxiv.org/abs/2510.00845
+  abstract: >-
+    Mechanistic Interpretability (MI) aims to reverse-engineer model behaviors by identifying functional
+    sub-networks. Yet, the scientific validity of these findings depends on their stability. In this
+    work, we argue that circuit discovery is not a standalone task but a statistical estimation problem
+    built upon causal mediation analysis (CMA). We uncover a fundamental instability at this base layer:
+    exact, single-input CMA scores exhibit high intrinsic variance, implying that the causal effect of a
+    component is a volatile random variable rather than a fixed property. We then demonstrate that circuit
+    discovery pipelines inherit this variance and further amplify it. Fast approximation methods, such as
+    Edge Attribution Patching and its successors, introduce additional estimation noise, while aggregating
+    these noisy scores over datasets leads to fragile structural estimates. Consequently, small
+    perturbations in input data or hyperparameters yield vastly different circuits. We systematically
+    decompose these sources of variance and advocate for more rigorous MI practices, prioritizing
+    statistical robustness and routine reporting of stability metrics.
+
+- id: mist
+  title: "MIST: Mutual Information Estimation via Supervised Training"
+  authors: [German Gritsai, Megan Richards, Maxime Méloux, Kyunghyun Cho, Maxime Peyrard]
+  versions:
+    - venue: Transactions on Machine Learning Research (TMLR)
+      short: TMLR 2026
+      year: 2026
+      kind: journal
+      url: https://openreview.net/forum?id=Qi4JgS2PLw
+    - venue: arXiv preprint
+      short: arXiv
+      year: 2025
+      kind: preprint
+      url: https://arxiv.org/abs/2511.18945
+  abstract: >-
+    We propose a fully data-driven approach to designing mutual information (MI) estimators. Since any MI
+    estimator is a function of the observed sample from two random variables, we parameterize this
+    function with a neural network (MIST) and train it end-to-end to predict MI values. Training is
+    performed on a large meta-dataset of 625,000 synthetic joint distributions with known ground-truth MI.
+    To handle variable sample sizes and dimensions, we employ a two-dimensional attention scheme ensuring
+    permutation invariance across input samples. To quantify uncertainty, we optimize a quantile
+    regression loss, enabling the estimator to approximate the sampling distribution of MI rather than
+    return a single point estimate. Empirically, the learned estimators largely outperform classical
+    baselines across sample sizes and dimensions, including on joint distributions unseen during training.
+    The resulting quantile-based intervals are well-calibrated and more reliable than bootstrap-based
+    confidence intervals, while inference is orders of magnitude faster than existing neural baselines.
+
+- id: mi-identifiability
+  title: "Everything, Everywhere, All at Once: Is Mechanistic Interpretability Identifiable?"
+  authors: [Maxime Méloux, Silviu Maniu, François Portet, Maxime Peyrard]
+  selected: true
+  website: https://melouxm.github.io/MI-identifiability-web/
+  versions:
+    - venue: International Conference on Learning Representations (ICLR 2025)
+      short: ICLR 2025
+      year: 2025
+      kind: conference
+      url: https://openreview.net/forum?id=5IWJBStfU7
+    - venue: arXiv preprint
+      short: arXiv
+      year: 2025
+      kind: preprint
+      url: https://arxiv.org/abs/2502.20914
+  abstract: >-
+    As AI systems are increasingly deployed in high-stakes applications, ensuring their interpretability
+    is essential. Mechanistic Interpretability (MI) aims to reverse-engineer neural networks by extracting
+    human-understandable algorithms embedded within their structures to explain their behavior. This work
+    systematically examines a fundamental question: for a fixed behavior to explain, and under the
+    criteria that MI sets for itself, are we guaranteed a unique explanation? Drawing an analogy with the
+    concept of identifiability in statistics, we speak about the identifiability of explanations produced
+    by MI. We identify two broad strategies to produce MI explanations: (i) "where-then-what", which first
+    identifies a circuit that replicates the model's behavior before deriving its interpretation, and (ii)
+    "what-then-where", which begins with candidate explanatory algorithms and searches for the activation
+    subspaces where they may be implemented, relying on causal alignment. We systematically test the
+    identifiability of both strategies using simple tasks (learning Boolean functions) and multi-layer
+    perceptrons small enough to allow a complete enumeration of candidate explanations. Our experiments
+    reveal overwhelming evidence of non-identifiability in all cases: multiple circuits can replicate
+    model behavior, multiple interpretations can exist for a circuit, several algorithms can be causally
+    aligned with the neural network, and a single algorithm can be causally aligned with different
+    subspaces of the network. We discuss whether the unicity intuition is necessary, and what less
+    permissive criteria could look like.
+
+- id: becker-posner
+  title: "Placing Two Authors in Their Vocabulary: Insights From a Semantic Network of the Becker-Posner Blog, 2004-2014"
+  authors: [Morten Luchtmann, Maxime Méloux]
+  versions:
+    - venue: The European Journal of the History of Economic Thought, Vol. 33, No. 6, 2026 (Proceedings of the 28th ESHET Conference, 2025, Torino, Italy)
+      short: ESHET 2025
+      year: 2025
+      kind: conference
+  abstract: >-
+    This paper investigates the impact of the 2008 financial crisis on economists Richard Posner and Gary
+    Becker, using their Becker-Posner blog as a case study. Through Natural Language Processing (NLP)
+    techniques, including topic modeling and semantic network creation aided by BERTopic, we explore
+    whether their differing perspectives on the crisis can be discerned in their 878 blog posts over nine
+    years. The results reveal nuanced differences in topic usage between Becker and Posner, particularly
+    regarding the crisis's effects on topics like debt, deficits, and public spending.
+
+- id: novel-wd
+  title: "Novel-WD: Exploring Acquisition of Novel World Knowledge in LLMs Using Prefix-Tuning"
+  authors: [Maxime Méloux, Christophe Cerisara]
+  versions:
+    - venue: Preprint
+      short: Preprint
+      year: 2023
+      kind: preprint
+  abstract: >-
+    Teaching new information to pre-trained large language models (PLM) is a crucial but challenging
+    task. This work studies and quantifies how PLM may learn and remember new world knowledge facts that
+    do not occur in their pre-training corpus. We propose NOVEL-WD, a new dataset of sentences containing
+    novel facts extracted from recent Wikidata updates, along with two evaluation tasks, and a procedure
+    to rebuild up-to-date versions of it. We then explore the use of prefix-tuning for novel information
+    learning, and show that a single fact can reliably be encoded within a single prefix, and that the
+    capacity of the prefix increases with its length and with the base model size.
+
+- id: newsjam
+  title: "Newsjam: A Multilingual Summarization Tool for News Articles"
+  authors: [Joseph Keenan, Shane Kaszefski-Yaschuk, Adelia Khasanova, Maxime Méloux]
+  versions:
+    - venue: "eKNOW 2022, The Fourteenth International Conference on Information, Process, and Knowledge Management (Porto, Portugal), pp. 55–61"
+      short: eKNOW 2022
+      year: 2022
+      kind: conference
+      url: https://www.thinkmind.org/index.php?view=article&articleid=eknow_2022_3_10_60008
+
+- id: pos-compression
+  title: Part-of-Speech Models Compression Methods for on-Device Grapheme-to-Phoneme Conversion
+  authors: [Marek Kubis, Maxime Méloux, Paweł Skórzewski, Marcin Lewandowski, Gunu Jho, Hyoungmin Park]
+  versions:
+    - venue: "IEEE International Conference on Acoustics, Speech and Signal Processing (ICASSP 2022, Singapore), pp. 7117–7121"
+      short: ICASSP 2022
+      year: 2022
+      kind: conference
+      url: https://doi.org/10.1109/ICASSP43922.2022.9746710
+  abstract: >-
+    The paper investigates methods of compressing part-of-speech models that are developed for an
+    on-device grapheme-to-phoneme conversion module. The performance of part-of-speech models is analyzed
+    under different compression regimes. The evaluation is done with respect to French, German and
+    Italian datasets that consist of TTS input prompts. The study shows that a proper selection of a
+    compression method reduces the model size significantly without deteriorating the grapheme-to-phoneme
+    conversion performance.

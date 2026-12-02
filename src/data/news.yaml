@@ -1,0 +1,78 @@
+# =====================================================================
+#  NEWS & UPCOMING EVENTS (home page).
+#
+#  - `events`: upcoming presentations. Each one is shown in a highlighted
+#    box until its `until` date has passed (checked when the site is built
+#    AND in the visitor's browser), then it disappears automatically.
+#  - `news`: short dated items (sorted automatically). Only the most recent
+#    `news_on_home` are shown.
+#  Text can be a plain string or { en: ..., fr: ... } (see profile.yaml).
+#  ⚠ In YAML, " #" starts a comment: put text containing "#" in "quotes".
+# =====================================================================
+
+news_on_home: 6
+
+events:
+  - title: "NeurIPS 2026, Paris"
+    until: 2026-12-12
+    text:
+      en: I will be presenting two papers at NeurIPS 2026 in Paris. Come say hi!
+      fr: Je présenterai deux articles à NeurIPS 2026 à Paris. N'hésitez pas à passer me voir !
+    sessions:
+      - kind: Oral
+        date: { en: "Wed, Dec 9 · 09:15 CET", fr: "Mer. 9 déc. · 9h15" }
+        paper: The Dead Salmons of AI Interpretability
+        where: "Grand Amphithéâtre · Oral Session 1"
+        url: https://neurips.cc/virtual/2026/oral/176361
+      - kind: Poster
+        date: { en: "Thu, Dec 10 · 15:00 CET", fr: "Jeu. 10 déc. · 15h00" }
+        paper: The Dead Salmons of AI Interpretability
+        where: "Palais des congrès Poster Hall · Poster #P202 · Poster Session 4"
+        url: https://neurips.cc/virtual/2026/poster/140002
+      - kind: Poster
+        date: { en: "Fri, Dec 11 · 11:00 CET", fr: "Ven. 11 déc. · 11h00" }
+        paper: Validating Causal Abstraction Metrics on Simulated Complex Systems
+        where: "Palais des congrès Poster Hall · Poster #P289 · Poster Session 5"
+        url: https://neurips.cc/virtual/2026/poster/149449
+
+news:
+  - date: 2026-12-02
+    text:
+      en: I am looking for a <strong>postdoc starting September 2027</strong>. Get in touch!
+      fr: Je recherche un <strong>postdoc à partir de septembre 2027</strong>. Contactez-moi !
+  - date: 2026-10-01
+    text:
+      en: Started as a teaching and research fellow (ATER) at IUT2 Grenoble.
+      fr: Début de mon poste d'ATER à l'IUT2 de Grenoble.
+  - date: 2026-09-25   # TODO: approximate date, please check
+    text:
+      en: >-
+        Two papers accepted at <strong>NeurIPS 2026</strong>:
+        <em>The Dead Salmons of AI Interpretability</em> (<strong>oral</strong>) and
+        <em>Validating Causal Abstraction Metrics on Simulated Complex Systems</em>.
+      fr: >-
+        Deux articles acceptés à <strong>NeurIPS 2026</strong> :
+        <em>The Dead Salmons of AI Interpretability</em> (<strong>oral</strong>) et
+        <em>Validating Causal Abstraction Metrics on Simulated Complex Systems</em>.
+  - date: 2026-07-18   # TODO: approximate date, please check
+    text:
+      en: >-
+        <em>Validating Causal Abstraction Metrics</em> received a <strong>spotlight</strong>
+        at the Mechanistic Interpretability Workshop at ICML 2026.
+      fr: >-
+        <em>Validating Causal Abstraction Metrics</em> sélectionné en <strong>spotlight</strong>
+        au Mechanistic Interpretability Workshop d'ICML 2026.
+  - date: 2026-05-01   # TODO: approximate date, please check
+    text:
+      en: <em>Mechanistic Interpretability as Statistical Estimation</em> accepted at <strong>ICML 2026</strong>.
+      fr: <em>Mechanistic Interpretability as Statistical Estimation</em> accepté à <strong>ICML 2026</strong>.
+  - date: 2026-02-01
+    text:
+      en: Visiting PhD student at <a href="https://dlab.epfl.ch/" target="_blank">EPFL DLab</a> (Feb–Apr 2026).
+      fr: Doctorant invité au <a href="https://dlab.epfl.ch/" target="_blank">DLab de l'EPFL</a> (févr.–avr. 2026).
+  - date: 2025-04-24
+    text:
+      en: >-
+        Presented <em>Everything, Everywhere, All at Once: Is Mechanistic Interpretability Identifiable?</em> at <strong>ICLR 2025</strong> in Singapore.
+      fr: >-
+        Présentation de <em>Everything, Everywhere, All at Once: Is Mechanistic Interpretability Identifiable?</em> à <strong>ICLR 2025</strong> à Singapour.

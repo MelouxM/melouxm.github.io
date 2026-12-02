@@ -1,0 +1,17 @@
+---
+import { localePath, t, type Lang } from "../i18n";
+const { sideBarActiveItemID, lang } = Astro.props as { sideBarActiveItemID?: string; lang: Lang };
+// Edit this list to add/remove/rename pages in the sidebar
+// (labels are in src/i18n.ts).
+const items = [
+  { id: "home", label: t(lang, "nav.about"), href: localePath("/", lang) },
+  { id: "publications", label: t(lang, "nav.publications"), href: localePath("/publications", lang) },
+  { id: "cv", label: t(lang, "nav.cv"), href: localePath("/cv", lang) },
+];
+---
+
+<ul class="menu grow shrink menu-md overflow-y-auto">
+  {items.map((it) => (
+    <li><a class:list={["py-3 text-base", { "bg-base-300": it.id === sideBarActiveItemID }]} href={it.href}>{it.label}</a></li>
+  ))}
+</ul>

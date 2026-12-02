@@ -1,0 +1,64 @@
+# =====================================================================
+#  TALKS & POSTERS (publications page, below the papers).
+#  Sorted by date automatically (newest first).
+#    kind: talk | poster
+#    with: (optional) co-presenters / co-authors
+#    url:  (optional) event page
+#    date: YYYY-MM-DD, YYYY-MM or just YYYY
+# =====================================================================
+
+- kind: talk
+  date: 2026-03-17
+  title: "From Mechanistic Interpretability to Statistical Inference: Towards a Rigorous Science of Explanation"
+  event: Journée TAL et Interprétabilité (GdR TAL)
+  location: Paris, France
+  url: https://gdr-tal-i.sciencesconf.org/program/details
+
+- kind: talk
+  date: 2025-10-09
+  title: "Placing Two Authors in Their Vocabulary: Insights from a Semantic Network of the Becker-Posner Blog, 2004–2014"
+  with: Morten Luchtmann
+  event: Computational Approaches in History and Philosophy of Economics
+  location: { en: Online, fr: En ligne }
+  url: https://www.model-transfer.uni-hannover.de/en/news-and-events/workshops-and-conferences/news/computational-approaches-in-history-and-philosophy-of-economics
+
+- kind: poster
+  date: 2025   # year only (exact date unknown)
+  title: "Dead Salmons Everywhere: Why XAI Needs Statistical Inference and Causality"
+  event: Winter School on Causality and XAI
+  location: Paris, France
+
+- kind: talk
+  date: 2025-01-28
+  title: Is Mechanistic Interpretability Identifiable?
+  event: Language Modeling and Discourse Analysis Seminar, Adam Mickiewicz University
+  location: { en: Online, fr: En ligne }
+  url: https://wmi.amu.edu.pl/zycie-naukowe/wyklady-i-seminaria/seminarium-modelowania-jezyka-i-analizy-dyskursu-seminarium-grupy-badawczej-zakladu-sztucznej-inteligencji/is-mechanistic-interpretability-identifiable
+
+- kind: talk
+  date: 2024-12-09
+  title: Abstraction causale et interprétabilité en apprentissage machine
+  event: Workshop « Fondements mathématiques de l'IA », 4th edition
+  location: SCAI, Paris, France
+  url: https://www.dataia.eu/evenements/workshop-fondements-mathematiques-de-lia-4e-edition
+
+- kind: talk
+  date: 2024-06-18
+  title: A Causal Abstraction Benchmark for Model Explainability
+  event: MIAI Days 2024
+  location: Grenoble, France
+  url: https://miai.univ-grenoble-alpes.fr/events/miai-days/miai-days-2024-on-june-17-18-2024-1408210.kjsp
+
+- kind: poster
+  date: 2024   # year only (exact date unknown)
+  title: Model Explainability through the Lens of Causal Abstraction
+  event: ALPS 2024 Winter School
+  location: Aussois, France
+  url: https://lig-alps.imag.fr/
+
+- kind: talk
+  date: 2023-05-24
+  title: "The Economist, the Judge, and the Internet: A Quantitative Analysis of the Becker-Posner Blog, 2004–2014"
+  with: Morten Luchtmann
+  event: 16th Biennial Conference of the International Network for Economic Method (INEM 2023)
+  location: Venice, Italy
