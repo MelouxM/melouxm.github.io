@@ -18,7 +18,7 @@ affiliation: Université Grenoble Alpes · LIG (GETALP)
 
 # Replace with your own picture: drop e.g. `photo.jpg` in /public and set
 # `photo: /photo.jpg`. A square image of at least 400×400 px works best.
-photo: /profile-placeholder.svg
+photo: /photo.jpg
 
 # ---------------------------------------------------------------------
 #  Job-search banner (home page, very top). Set `enabled: false` to hide.
