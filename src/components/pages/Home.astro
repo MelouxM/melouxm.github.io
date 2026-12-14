@@ -1,7 +1,6 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import Icon from "../Icon.astro";
-import EventBox from "../home/EventBox.astro";
 import PublicationCard from "../publications/PublicationCard.astro";
 import { profile, news, newsOnHome, publications } from "../../data";
 import { formatMonth, localePath, obfuscateEmail, t, tr, type Lang } from "../../i18n";
@@ -65,9 +64,6 @@ const cvPdf = profile.cv_pdf[lang] ?? profile.cv_pdf.en;
         </div>
       </div>
     )}
-
-    <!-- ===== Upcoming talks/posters ===== -->
-    <EventBox lang={lang} />
 
     <!-- ===== Bio ===== -->
     <section class="prose prose-lg max-w-none prose-a:text-primary prose-a:no-underline hover:prose-a:underline">

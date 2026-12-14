@@ -54,24 +54,9 @@ export const profile = parse("profile.yaml", Profile, profileRaw);
 // ------------------------------------------------------------------- news
 const News = z.object({
   news_on_home: z.number().default(6),
-  events: z
-    .array(
-      z.object({
-        title: T,
-        until: dateStr,
-        text: T.optional(),
-        sessions: z.array(
-          z.object({ kind: T, date: T, paper: z.string(), where: T.optional(), url: z.string().optional() })
-        ),
-      })
-    )
-    .default([]),
   news: z.array(z.object({ date: dateStr, text: T })).default([]),
 });
 const newsData = parse("news.yaml", News, newsRaw);
-const today = new Date().toISOString().slice(0, 10);
-/** Events whose `until` date is not yet past (at build time). */
-export const upcomingEvents = newsData.events.filter((e) => e.until >= today);
 export const news = [...newsData.news].sort((a, b) => b.date.localeCompare(a.date));
 export const newsOnHome = newsData.news_on_home;
 
