@@ -75,6 +75,7 @@ const Publication = z.object({
   id: z.string(),
   title: z.string(),
   authors: z.array(z.string()),
+  equal: z.number().default(0),
   selected: z.boolean().default(false),
   website: z.string().optional(),
   code: z.string().optional(),

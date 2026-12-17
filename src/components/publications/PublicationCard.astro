@@ -37,8 +37,9 @@ const highlight = (note: string) => /oral|spotlight|award|best|prix/i.test(note)
     </h3>
     <p class="text-sm md:text-base">
       {pub.authors.map((a, i) => (
-        <>{isMe(a) ? <strong>{a}</strong> : a}{i < pub.authors.length - 1 ? ", " : "."}</>
+        <>{isMe(a) ? <strong>{a}</strong> : a}{i < pub.equal && <sup>*</sup>}{i < pub.authors.length - 1 ? ", " : "."}</>
       ))}
+      {pub.equal > 0 && <span class="text-sm opacity-70"> <sup>*</sup>{t(lang, "pub.equal")}</span>}
     </p>
 
     <!-- Citation -->

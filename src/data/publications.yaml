@@ -10,6 +10,7 @@
 #    id         short unique slug (used for anchors: /publications#dead-salmons)
 #    title      paper title
 #    authors    list of names; your own name is highlighted automatically
+#    equal      (optional) number of first authors who contributed equally (marked with *)
 #    selected   true → also shown under "Selected publications" on home page
 #    website    (optional) project page → "Project page" button
 #    code       (optional) code repository → "Code" button
@@ -31,7 +32,7 @@
 # =====================================================================
 
 - id: dead-salmons
-  title: The Dead Salmons of AI Interpretability
+  title: "The Dead Salmons of AI Interpretability: The Need for a Statistical Inference Perspective"
   authors: [Maxime Méloux, Giada Dirupo, François Portet, Maxime Peyrard]
   selected: true
   website: https://melouxm.github.io/dead-salmons-web/
@@ -41,7 +42,7 @@
       year: 2026
       kind: conference
       note: [{ en: Position paper, fr: Article de position }, Oral]
-      url: https://neurips.cc/virtual/2026/oral/176361
+      url: https://openreview.net/forum?id=w0wOa4UDHv
     - venue: Mechanistic Interpretability Workshop at ICML 2026
       short: ICML 2026 MI Workshop
       year: 2026
@@ -81,7 +82,7 @@
       short: NeurIPS 2026
       year: 2026
       kind: conference
-      url: https://neurips.cc/virtual/2026/poster/149449
+      url: https://openreview.net/forum?id=q05m7XZ9Y9
     - venue: Mechanistic Interpretability Workshop at ICML 2026
       short: ICML 2026 MI Workshop
       year: 2026
@@ -167,6 +168,30 @@
     baselines across sample sizes and dimensions, including on joint distributions unseen during training.
     The resulting quantile-based intervals are well-calibrated and more reliable than bootstrap-based
     confidence intervals, while inference is orders of magnitude faster than existing neural baselines.
+
+- id: interpretability-risks
+  title: "Is AI Interpretability Out of Control? Mapping and Auditing Methodological Risks"
+  authors: [Darpan Aswal, Maxime Méloux, Flora Helmers, Yongxin Zhou, Xinhao Zhang, Giada Dirupo, François Portet, Chuyuan Li, Maxime Peyrard]
+  equal: 2
+  versions:
+    - venue: arXiv preprint
+      short: arXiv
+      year: 2026
+      kind: preprint
+      url: https://arxiv.org/abs/2612.10031
+  abstract: >-
+    AI interpretability has a false-positive problem: its methods can yield convincing explanations
+    even for untrained networks. While recent work has documented many such failures and the
+    controls that catch them, it remains unclear whether these best practices have been adopted in
+    making interpretability claims more statistically rigorous. To address this, we organize this
+    knowledge into an expert-curated taxonomy of claim types, method families and risks in
+    interpretability research, paired with a growing library of published findings recommending
+    family- and claim-specific controls to help address these risks. Building on this, we introduce
+    an LLM pipeline that extracts a paper's empirical claims, identifies risks that could undermine
+    them, and recommends missing controls, grounding each recommendation in supported findings.
+    Applied to 1,993 interpretability papers from eight major ML and NLP venues (2024–2026), the
+    pipeline detects that 59% of papers are potentially missing at least one control whose outcome
+    could challenge a central claim.
 
 - id: mi-identifiability
   title: "Everything, Everywhere, All at Once: Is Mechanistic Interpretability Identifiable?"

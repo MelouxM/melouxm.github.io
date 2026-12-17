@@ -11,6 +11,11 @@ const isMe = (a: string) => a.normalize("NFC") === profile.name.normalize("NFC")
 const dot = (s: string) => (/[?!.]$/.test(s) ? "" : ".");
 const posters = talks.filter((x) => x.kind === "poster");
 const talkList = talks.filter((x) => x.kind === "talk");
+const isPreprint = (p: (typeof publications)[number]) => p.versions.every((v) => v.kind === "preprint");
+const pubGroups = [
+  { label: t(lang, "cv.papers"), list: publications.filter((p) => !isPreprint(p)) },
+  { label: t(lang, "cv.preprints"), list: publications.filter(isPreprint) },
+];
 const pdfs = [
   { label: t(lang, "cv.pdf.en"), url: profile.cv_pdf.en },
   ...(profile.cv_pdf.fr ? [{ label: t(lang, "cv.pdf.fr"), url: profile.cv_pdf.fr }] : []),
@@ -29,24 +34,27 @@ if (lang === "fr") pdfs.reverse();
     <h2>{t(lang, "cv.experience")}</h2>
     <div class="mb-6 time-line-container">{cv.experience.map((e) => <TimeLine entry={e} />)}</div>
 
-    <h2>{t(lang, "cv.teaching")}</h2>
-    <div class="mb-6 time-line-container">{cv.teaching.map((e) => <TimeLine entry={e} />)}</div>
-
     <h2>{t(lang, "cv.education")}</h2>
     <div class="mb-6 time-line-container">{cv.education.map((e) => <TimeLine entry={e} />)}</div>
 
     <h2>{t(lang, "cv.publications")}</h2>
-    <ol class="list-decimal ml-6 space-y-2 text-sm mb-8">
-      {publications.map((p) => (
-        <li>
-          {p.authors.map((a, i) => <>{isMe(a) ? <strong>{a}</strong> : a}{i < p.authors.length - 1 ? ", " : ". "}</>)}
-          <a class="font-semibold link-hover" href={`${localePath("/publications", lang)}#${p.id}`}>{p.title}</a>{dot(p.title)}{" "}
-          {p.versions.filter((v) => v.kind !== "preprint" || p.versions.length === 1).map((v, i, arr) => (
-            <><em>{v.short}</em>{v.kind === "preprint" && <> ({v.year})</>}{v.note.length > 0 && <> ({v.note.map((n) => tr(n, lang)).join(", ")})</>}{i < arr.length - 1 ? "; " : "."}</>
-          ))}
-        </li>
-      ))}
-    </ol>
+    {pubGroups.map(({ label, list }) => (
+      <>
+      <h3>{label}</h3>
+      <ol class="list-decimal ml-6 space-y-2 text-sm mb-8">
+        {list.map((p) => (
+          <li>
+            {p.authors.map((a, i) => <>{isMe(a) ? <strong>{a}</strong> : a}{i < p.equal && <sup>*</sup>}{i < p.authors.length - 1 ? ", " : ". "}</>)}
+            <a class="font-semibold link-hover" href={`${localePath("/publications", lang)}#${p.id}`}>{p.title}</a>{dot(p.title)}{" "}
+            {p.versions.filter((v) => v.kind !== "preprint" || p.versions.length === 1).map((v, i, arr) => (
+              <><em>{v.short}</em>{v.kind === "preprint" && <> ({v.year})</>}{v.note.length > 0 && <> ({v.note.map((n) => tr(n, lang)).join(", ")})</>}{i < arr.length - 1 ? "; " : "."}</>
+            ))}
+            {p.equal > 0 && <span class="opacity-70"> <sup>*</sup>{t(lang, "pub.equal")}.</span>}
+          </li>
+        ))}
+      </ol>
+      </>
+    ))}
 
     <h2>{t(lang, "cv.talks")}</h2>
     <ul class="list-disc ml-6 space-y-1 text-sm mb-8">
@@ -57,6 +65,9 @@ if (lang === "fr") pdfs.reverse();
     <ul class="list-disc ml-6 space-y-1 text-sm mb-8">
       {posters.map((x) => <li><span class="font-semibold">{x.title}</span>{dot(x.title)} {tr(x.event, lang)}{x.location && <>, {tr(x.location, lang)}</>}, {formatDay(x.date, lang)}.</li>)}
     </ul>
+
+    <h2>{t(lang, "cv.teaching")}</h2>
+    <div class="mb-6 time-line-container">{cv.teaching.map((e) => <TimeLine entry={e} />)}</div>
 
     <h2>{t(lang, "cv.service")}</h2>
     <ul class="list-disc ml-6 space-y-1 text-sm mb-8">{cv.service.map((s) => <li set:html={s} />)}</ul>
@@ -83,5 +94,6 @@ if (lang === "fr") pdfs.reverse();
 
 <style>
   .cv h2 { @apply text-2xl font-bold mb-4 pb-1 border-b border-base-300; }
+  .cv h3 { @apply text-lg font-semibold mb-2; }
   .cv :global(li a), .cv :global(td a) { color: hsl(var(--p)); }
 </style>
