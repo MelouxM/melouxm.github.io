@@ -187,11 +187,11 @@
     knowledge into an expert-curated taxonomy of claim types, method families and risks in
     interpretability research, paired with a growing library of published findings recommending
     family- and claim-specific controls to help address these risks. Building on this, we introduce
-    an LLM pipeline that extracts a paper's empirical claims, identifies risks that could undermine
-    them, and recommends missing controls, grounding each recommendation in supported findings.
-    Applied to 1,993 interpretability papers from eight major ML and NLP venues (2024–2026), the
-    pipeline detects that 59% of papers are potentially missing at least one control whose outcome
-    could challenge a central claim.
+    ControlFreak, an LLM pipeline that extracts a paper's empirical claims, identifies risks that
+    could undermine them, and recommends missing controls, grounding each recommendation in
+    supported findings. Applied to 1,993 interpretability papers from eight major ML and NLP venues
+    (2024–2026), ControlFreak detects that 59% of papers are potentially missing at least one
+    control whose outcome could challenge a central claim.
 
 - id: mi-identifiability
   title: "Everything, Everywhere, All at Once: Is Mechanistic Interpretability Identifiable?"
